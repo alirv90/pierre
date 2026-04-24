@@ -48,6 +48,16 @@ Useful model methods:
 - `tree.getItem(path)` / `tree.getSelectedPaths()` / `tree.getFocusedPath()`
 - `tree.cleanUp()`
 
+## Loading data
+
+`@pierre/trees` expects the full set of paths up front. Async or lazy loading of
+children on expand is not part of the public API today — the tree does not fetch
+additional paths as directories open.
+
+When the dataset changes, mutate the tree incrementally with `tree.add(path)`,
+`tree.remove(path)`, `tree.move(from, to)`, or `tree.batch(operations)`, or swap
+the whole list with `tree.resetPaths(nextPaths)`.
+
 ## Prepared input
 
 For large or frequently reloaded trees, prepare the input once outside the UI
